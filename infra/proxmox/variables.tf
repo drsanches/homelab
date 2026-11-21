@@ -14,13 +14,13 @@ variable "proxmox_password" {
   sensitive   = true
 }
 
-variable "home_server_ip" {
-  description = "Static IPv4 address for home-server"
+variable "gateway_ip" {
+  description = "Default IPv4 gateway"
   type        = string
 }
 
-variable "gateway_ip" {
-  description = "Default IPv4 gateway"
+variable "home_server_ip" {
+  description = "Static IPv4 address for home-server"
   type        = string
 }
 
@@ -37,5 +37,26 @@ variable "home_server_password" {
 
 variable "home_server_ssh_public_key" {
   description = "SSH public key for the home-server user"
+  type        = string
+}
+
+variable "home_automation_ip" {
+  description = "Static IPv4 address for home-automation"
+  type        = string
+}
+
+variable "home_automation_username" {
+  description = "Username for the home-automation user account"
+  type        = string
+}
+
+variable "home_automation_password" {
+  description = "Password for the home-automation user account"
+  type        = string
+  sensitive   = true
+}
+
+variable "home_automation_ssh_public_key" {
+  description = "SSH public key for the home-automation user"
   type        = string
 }
