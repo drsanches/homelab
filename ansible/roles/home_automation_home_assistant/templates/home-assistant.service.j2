@@ -1,0 +1,25 @@
+[Unit]
+Description=Home Assistant container service
+
+Requires=docker.service
+After=docker.service
+
+[Service]
+#TODO: on-failure?
+Restart=always
+
+User={{ home_assistant_user }}
+Group={{ home_assistant_user }}
+WorkingDirectory={{ home_assistant_path }}
+
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths={{ home_assistant_path }}
+
+ExecStart=/usr/bin/docker compose --env-file .env up
+#TODO: Stop instead of down?
+ExecStop=/usr/bin/docker compose down
+ExecReload=/usr/bin/docker compose restart
+
+[Install]
+WantedBy=multi-user.target

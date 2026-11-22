@@ -3,3 +3,4 @@
   roles:
     - common_update
     - common_docker
+    - home_automation_home_assistant

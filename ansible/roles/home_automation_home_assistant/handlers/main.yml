@@ -1,0 +1,7 @@
+- name: Enable and restart Home Assistant
+  ansible.builtin.systemd_service:
+    name: home-assistant
+    state: restarted
+    enabled: true
+    daemon_reload: true
+  become: true
