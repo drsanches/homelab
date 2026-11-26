@@ -42,6 +42,34 @@
 
 5. Prepare home-server
 
+### Home automation (only backups)
+
+1. Unlock ZFS with a password:
+
+  ```shell
+  zfs load-key tank/home-automation-storage
+  ```
+
+2. Mount ZFS
+
+  ```shell
+  zfs mount tank/home-automation-storage
+  ```
+
+3. Check ZFS
+
+  ```shell
+  zfs get keystatus,mounted tank/home-automation-storage
+  ```
+
+4. Run NFS:
+
+  ```shell
+  systemctl start nfs-kernel-server
+  ```
+
+5. Create a backup
+
 ## Configuration
 
 ### Ansible
