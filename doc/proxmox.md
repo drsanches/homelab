@@ -58,6 +58,8 @@ ansible-playbook \
 
 Setup NFS server as data storage:
 
+**Warning: Do not run if NFS is currently being used by other VMs!**
+
 ```shell
 ansible-playbook \
     -i inventory/proxmox-storage.yml \
