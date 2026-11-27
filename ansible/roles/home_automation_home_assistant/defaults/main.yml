@@ -1,2 +1,5 @@
 home_assistant_path: /srv/home-assistant
 home_assistant_user: home-assistant
+
+home_assistant_backup_source: /srv/home-assistant/data
+home_assistant_backup_script: /usr/local/sbin/home-assistant-backup.sh

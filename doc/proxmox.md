@@ -68,7 +68,7 @@
   systemctl start nfs-kernel-server
   ```
 
-5. Create a backup
+5. Create a backup on home-automation
 
 ## Configuration
 

@@ -1,0 +1,10 @@
+[Unit]
+Description=Home Assistant Backup
+
+[Service]
+Type=oneshot
+UMask=0077
+
+ExecStartPre=/bin/sh -c '[ "$(/usr/bin/systemctl show -p ActiveState --value home-assistant.service)" = inactive ]'
+
+ExecStart={{ home_assistant_backup_script }}

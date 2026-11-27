@@ -11,3 +11,5 @@ all:
       nfs_mount_path: "/mnt/storage"
       nfs_mount_unit: "mnt-storage"
       nfs_mount_options: "rw,hard,_netdev" #TODO: What to do if the server is down? Should we use soft instead of hard?
+
+      home_assistant_backup_destination: /mnt/storage/home-assistant-backups

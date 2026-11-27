@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+
+SOURCE="{{ home_assistant_backup_source }}"
+DEST="{{ home_assistant_backup_destination }}"
+TEMP_DIR="/var/tmp"
+
+BACKUP="home-assistant-$(date +%Y-%m-%d_%H-%M-%S).tar.gz"
+TEMP="$TEMP_DIR/$BACKUP"
+DEST_TEMP="$DEST/$BACKUP.tmp"
+
+cleanup() {
+    rm -f -- "$TEMP"
+    runuser -u {{ home_assistant_user }} -- rm -f -- "$DEST_TEMP"
+}
+
+trap cleanup EXIT
+
+if [[ ! -d "$SOURCE" ]]; then
+    echo "ERROR: Source directory does not exist: $SOURCE" >&2
+    exit 1
+fi
+
+if [[ ! -d "$DEST" ]]; then
+    echo "ERROR: Backup directory does not exist: $DEST" >&2
+    exit 1
+fi
+
+echo "Creating backup: $BACKUP"
+
+tar -czf "$TEMP" -C "$SOURCE" .
+
+echo "Verifying archive..."
+
+gzip -t "$TEMP"
+tar -tzf "$TEMP" > /dev/null
+
+echo "Copying backup to the final destination..."
+
+cat "$TEMP" | runuser -u {{ home_assistant_user }} -- tee "$DEST_TEMP" > /dev/null
+
+runuser -u {{ home_assistant_user }} -- mv "$DEST_TEMP" "$DEST/$BACKUP"
+
+echo "Backup completed: $DEST/$BACKUP"
