@@ -2,3 +2,4 @@
 
   roles:
     - proxmox_nfs_server
+    - proxmox_kopia
