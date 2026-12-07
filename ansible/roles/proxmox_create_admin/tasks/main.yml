@@ -1,0 +1,33 @@
+- name: Install sudo
+  ansible.builtin.apt:
+    name: sudo
+    state: present
+    update_cache: true
+
+- name: Create admin account
+  ansible.builtin.user:
+    name: "{{ admin_user }}"
+    comment: "{{ admin_comment }}"
+    shell: "{{ admin_shell }}"
+    create_home: true
+    groups:
+      - sudo
+    append: true
+    password: "{{ admin_password_hash }}"
+    update_password: always
+    state: present
+
+- name: Create SSH directory
+  ansible.builtin.file:
+    path: "/home/{{ admin_user }}/.ssh"
+    state: directory
+    owner: "{{ admin_user }}"
+    group: "{{ admin_user }}"
+    mode: "0700"
+
+- name: Install SSH public key for admin
+  ansible.posix.authorized_key:
+    user: "{{ admin_user }}"
+    key: "{{ admin_ssh_public_key }}"
+    state: present
+    manage_dir: false

@@ -1,3 +1,11 @@
+## Password hash
+
+Create password hash (for ansible inventary):
+
+```shell
+mkpasswd --method=sha-512
+```
+
 ## SSH
 
 Generate ssh key:

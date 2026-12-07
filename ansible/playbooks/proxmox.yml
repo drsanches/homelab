@@ -1,9 +1,8 @@
 - hosts: all
 
-# TODO: Create ssh key
-
   roles:
     - proxmox_repo
     - common_update
     - proxmox_download_ubuntu_server
+    - proxmox_create_pam_admin
     #TODO: Reboot?

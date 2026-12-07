@@ -5,6 +5,7 @@
     owner: root
     group: root
     mode: "0755"
+  become: true
 
 - name: Download Ubuntu cloud image
   ansible.builtin.get_url:
@@ -14,3 +15,4 @@
     owner: root
     group: root
     mode: "0644"
+  become: true

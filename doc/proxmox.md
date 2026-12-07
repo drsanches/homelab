@@ -80,6 +80,16 @@ Base setup after OS installation:
 
 ```shell
 ansible-playbook \
+    -i inventory/proxmox-post-install.yml \
+    playbooks/proxmox-post-install.yml
+```
+
+**Check ssh connection after post install!**
+
+Then continue:
+
+```shell
+ansible-playbook \
     -i inventory/proxmox.yml \
     playbooks/proxmox.yml
 ```

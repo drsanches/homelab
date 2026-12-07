@@ -1,0 +1,10 @@
+all:
+  hosts:
+    proxmox:
+      ansible_host: 192.168.1.2
+      ansible_port: 22
+      ansible_user: root
+      ansible_password: password
+
+      admin_ssh_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHKsLkFxaU2s3cZ1VCugCVmfrwNhMb0x17jOnDUBPIJB example-key"
+      admin_password_hash: "$6$gtfWCt6F6pqW0Vab$uUXWP5JOx.pahQ7Gh78rM2v7yjFmABrxYYTDqesatOnoaX15nRMFZxHkEQuRR9QblnFr2ShL3LsXfwSFmwXvZ1"

@@ -1,4 +1,5 @@
 #TODO: Refactor?
+#TODO: Check password and sudo usage
 
 resource "proxmox_virtual_environment_vm" "home_server" {
   name      = "home-server"

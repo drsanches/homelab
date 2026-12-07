@@ -3,8 +3,9 @@ all:
     proxmox:
       ansible_host: 192.168.1.2
       ansible_port: 22
-      ansible_user: root
-      ansible_password: password
+      ansible_user: admin
+      ansible_ssh_private_key_file: ~/.ssh/homelab-proxmox
+      ansible_become_password: password
 
       nfs_exports:
         - mountpoint: /tank/home-server-storage

@@ -1,0 +1,4 @@
+- hosts: all
+
+  roles:
+    - proxmox_create_admin

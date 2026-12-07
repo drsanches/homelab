@@ -1,0 +1,35 @@
+- name: Get Proxmox users
+  ansible.builtin.command:
+    cmd: pveum user list --output-format json
+  register: pve_users
+  changed_when: false
+  become: true
+
+- name: Create Proxmox PAM user
+  ansible.builtin.command:
+    cmd: "pveum user add {{ pve_user_id }} --comment 'Proxmox administrator'"
+  when: >
+    pve_user_id not in
+    (pve_users.stdout | from_json | map(attribute='userid') | list)
+  become: true
+
+- name: Get Proxmox ACL permissions
+  ansible.builtin.command:
+    cmd: pveum acl list --output-format json
+  register: pve_acls
+  changed_when: false
+  become: true
+
+- name: Grant Administrator role
+  ansible.builtin.command:
+    cmd: "pveum acl modify / --user {{ pve_user_id }} --role Administrator"
+  when: >
+    not (
+      pve_acls.stdout | from_json
+      | selectattr('path', 'equalto', '/')
+      | selectattr('ugid', 'equalto', pve_user_id)
+      | selectattr('roleid', 'equalto', 'Administrator')
+      | list
+      | length > 0
+    )
+  become: true

@@ -4,16 +4,19 @@
   ansible.builtin.apt:
     name: nfs-kernel-server
     state: present
+  become: true
 
 - name: Stop NFS server
   ansible.builtin.systemd:
     name: nfs-kernel-server
     state: stopped
+  become: true
 
 - name: Disable NFS autostart
   ansible.builtin.systemd:
     name: nfs-kernel-server
     enabled: false
+  become: true
 
 - name: Configure NFS exports
   ansible.builtin.lineinfile:
@@ -26,5 +29,6 @@
     mode: "0644"
   loop: "{{ nfs_exports }}"
   notify: Reload NFS exports
+  become: true
 
 #TODO: Create script to unlock and mount zfs and then start nfs-kernel-server
