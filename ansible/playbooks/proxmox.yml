@@ -5,4 +5,5 @@
     - common_update
     - proxmox_download_ubuntu_server
     - proxmox_create_pam_admin
+    - proxmox_ssh_config
     #TODO: Reboot?
